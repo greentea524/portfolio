@@ -14,10 +14,8 @@
     "react-headroom": "^3.0.0"
   },
   "scripts": {
-    "predeploy": "npm run build",
     "start": "vite",
     "build": "vite build",
-    "deploy": "gh-pages -b master -d build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -44,7 +42,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.2",
-    "gh-pages": "^6.3.0",
     "jsdom": "^30.0.1",
     "prettier": "^2.3.1",
     "rollup": "^4.64.7",

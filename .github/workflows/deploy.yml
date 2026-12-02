@@ -1,34 +1,52 @@
 name: Deploy to GitHub Pages
 
+# Pull requests run the tests and build. A push to main does the same, then
+# publishes, but only if both passed.
+#
+# Needs Settings > Pages > Source set to "GitHub Actions".
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
 
-# Allow the workflow to push the built site to the gh-pages target branch.
+# Read-only by default. Only the deploy job may publish.
 permissions:
-  contents: write
+  contents: read
 
-# Prevent overlapping deploys; let an in-progress run finish.
+# On main, one run at a time, so a deploy is never cut off halfway. On a pull
+# request, a newer push cancels the older run.
 concurrency:
-  group: deploy-github-pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Set up Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      # Warns without blocking: a new advisory in some package should be seen,
+      # but should not stop an unrelated release.
+      - name: Audit dependencies
+        id: audit
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+      - name: Flag audit findings
+        if: steps.audit.outcome == 'failure'
+        run: echo "::warning title=Dependency audit::npm audit failed or reported a high-severity advisory; see the 'Audit dependencies' step."
 
       # Ahead of the build so a failure stops the job before anything is
       # published — a red test should block the deploy, not accompany it.
@@ -38,9 +56,23 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Deploy to master branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
-          publish_branch: master
+          path: build
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
