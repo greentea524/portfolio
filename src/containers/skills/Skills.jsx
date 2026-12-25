@@ -29,11 +29,11 @@ export default function Skills() {
         </>
         <>
           <div className="skills-text-div">
-            <h1
+            <h2
               className={isDark ? "dark-mode skills-heading" : "skills-heading"}
             >
               {skillsSection.title}{" "}
-            </h1>
+            </h2>
             <p
               className={
                 isDark

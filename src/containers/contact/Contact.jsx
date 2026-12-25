@@ -14,7 +14,7 @@ export default function Contact() {
       <div className="main contact-margin-top" id="contact">
         <div className="contact-div-main">
           <div className="contact-header">
-            <h1 className="heading contact-title">{contactInfo.title}</h1>
+            <h2 className="heading contact-title">{contactInfo.title}</h2>
             <p
               className={
                 isDark
@@ -41,14 +41,18 @@ export default function Contact() {
                   <br />
                 </>
               )}
-              <a
-                className="contact-detail-email"
-                href={"mailto:" + contactInfo.email_address}
-              >
-                {contactInfo.email_address}
-              </a>
-              <br />
-              <br />
+              {contactInfo.email_address && (
+                <>
+                  <a
+                    className="contact-detail-email"
+                    href={"mailto:" + contactInfo.email_address}
+                  >
+                    {contactInfo.email_address}
+                  </a>
+                  <br />
+                  <br />
+                </>
+              )}
               <SocialMedia />
             </div>
           </div>

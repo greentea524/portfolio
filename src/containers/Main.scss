@@ -1,7 +1,14 @@
 @use "../_globalColor";
 
+:root {
+  --subtitle-color: #5f6770;
+  --focus-ring: #55198b;
+}
+
 .dark-mode {
   background-color: globalColor.$darkBackground;
   color: white;
+  --subtitle-color: #868e96;
+  --focus-ring: #c9a6ff;
   transition: "0.1s";
 }

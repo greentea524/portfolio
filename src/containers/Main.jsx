@@ -24,6 +24,11 @@ import "./Main.scss";
 const Main = () => {
   const darkPref = window.matchMedia("(prefers-color-scheme: dark)");
   const [isDark, setIsDark] = useLocalStorage("isDark", darkPref.matches);
+  const motionPref = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const [isMotionPaused, setIsMotionPaused] = useLocalStorage(
+    "isMotionPaused",
+    motionPref.matches,
+  );
   const [isShowingSplashAnimation, setIsShowingSplashAnimation] =
     useState(true);
 
@@ -43,27 +48,38 @@ const Main = () => {
     setIsDark(!isDark);
   };
 
+  const toggleMotion = () => {
+    setIsMotionPaused(!isMotionPaused);
+  };
+
   return (
     <div className={isDark ? "dark-mode" : null}>
-      <StyleProvider value={{ isDark: isDark, changeTheme: changeTheme }}>
+      <StyleProvider
+        value={{ isDark, changeTheme, isMotionPaused, toggleMotion }}
+      >
         {isShowingSplashAnimation && splashScreen.enabled && (
           <SplashScreen />
         )}
         <div style={isShowingSplashAnimation && splashScreen.enabled ? { visibility: "hidden", height: "0px", overflow: "hidden" } : {}}>
+          <a className="skip-link" href="#main-content">
+            Skip to main content
+          </a>
           <Header />
-          <Greeting />
-          <Skills />
-          <StackProgress />
-          <Education />
-          <WorkExperience />
-          <Projects />
-          <StartupProject />
-          <Achievement />
-          <Blogs />
-          <Talks />
-          <Twitter />
-          <Podcast />
-          <Profile />
+          <main id="main-content" tabIndex={-1}>
+            <Greeting />
+            <Skills />
+            <StackProgress />
+            <Education />
+            <WorkExperience />
+            <Projects />
+            <StartupProject />
+            <Achievement />
+            <Blogs />
+            <Talks />
+            <Twitter />
+            <Podcast />
+            <Profile />
+          </main>
           <Footer />
           <ScrollToTopButton />
         </div>

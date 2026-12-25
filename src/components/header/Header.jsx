@@ -117,27 +117,29 @@ function Header() {
             aria-hidden="true"
           ></span>
         </button>
-        <ul
-          id="main-menu"
-          className={isDark ? "dark-menu menu" : "menu"}
-          onClick={(e) => {
-            if (e.target.closest("a")) {
-              setIsNavOpen(false);
-            }
-          }}
-        >
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={activeSection === item.id ? "active" : ""}
-                aria-current={activeSection === item.id ? "true" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <nav aria-label="Main">
+          <ul
+            id="main-menu"
+            className={isDark ? "dark-menu menu" : "menu"}
+            onClick={(e) => {
+              if (e.target.closest("a")) {
+                setIsNavOpen(false);
+              }
+            }}
+          >
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? "active" : ""}
+                  aria-current={activeSection === item.id ? "true" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <ToggleSwitch />
       </header>
     </Headroom>

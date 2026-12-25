@@ -13,7 +13,7 @@ export default function StartupProject() {
     <>
       <div className="main" id="projects">
         <div>
-          <h1 className="skills-heading">{bigProjects.title}</h1>
+          <h2 className="skills-heading">{bigProjects.title}</h2>
           <p
             className={
               isDark
@@ -48,11 +48,11 @@ export default function StartupProject() {
                     </div>
                   ) : null}
                   <div className="project-detail">
-                    <h5
+                    <h3
                       className={isDark ? "dark-mode card-title" : "card-title"}
                     >
                       {project.projectName}
-                    </h5>
+                    </h3>
                     <p
                       className={
                         isDark ? "dark-mode card-subtitle" : "card-subtitle"
@@ -126,6 +126,7 @@ export default function StartupProject() {
                               href={link.url}
                               target="_blank"
                               rel="noopener noreferrer"
+                              aria-label={`${link.name}: ${project.projectName} (opens in a new tab)`}
                             >
                               {link.name}
                             </a>

@@ -9,7 +9,11 @@ export default function SplashScreen() {
   return (
     <div className={isDark ? "dark-mode splash-container" : "splash-container"}>
       <div className="splash-animation-container">
-        <DisplayLottie animationData={splashScreen.animation} />
+        {/* Gone within a second, so a pause button would only flash past. */}
+        <DisplayLottie
+          animationData={splashScreen.animation}
+          showControl={false}
+        />
       </div>
       <div className="splash-title-container">
         <span className="grey-color"> &lt;</span>

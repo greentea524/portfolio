@@ -77,7 +77,7 @@ export default function SocialMedia() {
             rel="noopener noreferrer"
             aria-label={label}
           >
-            <i className={icon}></i>
+            <i className={icon} aria-hidden="true"></i>
             <span></span>
           </a>
         );

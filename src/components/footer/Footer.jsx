@@ -7,7 +7,7 @@ import StyleContext from "../../contexts/StyleContext";
 export default function Footer() {
   const { isDark } = useContext(StyleContext);
   return (
-    <div className="footer-div">
+    <footer className="footer-div">
       <p className={isDark ? "dark-mode footer-text" : "footer-text"}>
         {emoji("Made with ❤️ by DeveloperFolio Team")}
       </p>
@@ -15,6 +15,6 @@ export default function Footer() {
         Theme by{" "}
         <a href="https://github.com/saadpasta/developerFolio">developerFolio</a>
       </p>
-    </div>
+    </footer>
   );
 }

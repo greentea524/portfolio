@@ -57,6 +57,12 @@
   transition: all 0.2s ease-in-out;
 }
 
+/* Inset: .header ul clips overflow, which would cut off an outer ring. */
+.header li a:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
 .header li a:hover,
 .header .menu-icon:hover {
   background-color: globalColor.$headerHoverBG;

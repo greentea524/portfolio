@@ -38,6 +38,39 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* Section headings are h2 under the page's single h1. These are the UA's h1
+   values, so the change of level does not change how they look. */
+h2 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  /* Above the pinned header, which sits at 100. */
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #55198b;
+  color: #fff !important;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+/* Focused only by the skip link, where a ring around the whole page is noise. */
+#main-content:focus {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+}
 /* Media Query */
 @media (max-width: 1380px) {
   html,

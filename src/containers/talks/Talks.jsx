@@ -14,7 +14,7 @@ export default function Talks() {
     <>
       <div className="main" id="talks">
         <div className="talk-header">
-          <h1 className="talk-header-title">{talkSection.title}</h1>
+          <h2 className="talk-header-title">{talkSection.title}</h2>
           <p
             className={
               isDark

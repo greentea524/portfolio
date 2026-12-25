@@ -10,7 +10,9 @@ $topButtonHover: #000;
 // text colors light theme
 $titleColor: #000000;
 $textColor: #000000;
-$subTitle: #868e96;
+// A custom property so each theme can meet 4.5:1 against its own background;
+// one grey cannot do both. Values are set in containers/Main.scss.
+$subTitle: var(--subtitle-color);
 $cardSubtitle: #666666;
 $talkCardSubTitle: #7f8287;
 $blogCardTitleColor: #262626;
@@ -83,7 +85,7 @@ $linkedin: #0e76a8;
 $github: #333;
 $gitlab: #fca326;
 $google: #ea4335;
-$twitter: #1da1f2;
+$twitter: #1583c7; // darker than brand blue: white on it needs 3:1
 $medium: #000;
 $stackoverflow: #f48024;
 $instagram: #c13584;

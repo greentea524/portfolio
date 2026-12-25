@@ -14,6 +14,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+  window.localStorage.clear();
 });
 
 const render = () => {
@@ -53,6 +54,56 @@ it("gives the theme toggle an accessible name", () => {
   expect(
     container.querySelector(".switch .emoji").getAttribute("aria-hidden"),
   ).toBe("true");
+});
+
+it("has one h1 and never skips a heading level", () => {
+  render();
+
+  const levels = [...container.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((el) =>
+    Number(el.tagName[1]),
+  );
+  expect(levels.filter((level) => level === 1)).toHaveLength(1);
+  levels.forEach((level, i) => {
+    if (i > 0) expect(level - levels[i - 1]).toBeLessThanOrEqual(1);
+  });
+});
+
+it("offers landmarks and a skip link that reaches the content", () => {
+  render();
+
+  expect(container.querySelector("header nav #main-menu")).toBeTruthy();
+  expect(container.querySelector("footer")).toBeTruthy();
+  const target = container.querySelector(".skip-link").getAttribute("href");
+  expect(container.querySelector(target).tagName).toBe("MAIN");
+});
+
+it("names every link and button, and points links somewhere real", () => {
+  render();
+
+  for (const el of container.querySelectorAll("a, button")) {
+    expect(el.getAttribute("aria-label") || el.textContent.trim()).toBeTruthy();
+    expect(el.getAttribute("href") ?? "").not.toContain("undefined");
+  }
+  // "GitHub" or "Certification" alone says nothing in a list of links.
+  const cardLinks = [
+    ...container.querySelectorAll("a.project-tag, a.certificate-tag"),
+  ].map((el) => el.getAttribute("aria-label"));
+  expect(cardLinks.length).toBeGreaterThan(0);
+  expect(new Set(cardLinks).size).toBe(cardLinks.length);
+});
+
+it("pauses every animation from any one control", () => {
+  render();
+
+  const labels = () =>
+    [...container.querySelectorAll(".lottie-control")].map((el) =>
+      el.getAttribute("aria-label"),
+    );
+  expect(labels().length).toBeGreaterThan(0);
+  expect(new Set(labels())).toEqual(new Set(["Pause animations"]));
+
+  act(() => container.querySelector(".lottie-control").click());
+  expect(new Set(labels())).toEqual(new Set(["Play animations"]));
 });
 
 it("opens every social link safely", () => {
