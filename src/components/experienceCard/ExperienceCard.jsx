@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import "./ExperienceCard.scss";
 import { getColorSync } from "colorthief";
+import { darkenForWhiteText } from "./bannerColor";
 
 function rgb(values) {
   return typeof values === "undefined"
@@ -31,7 +32,7 @@ export default function ExperienceCard({ cardInfo, isDark }) {
     try {
       const color = getColorSync(imgRef.current);
       if (color) {
-        setColorArrays(color.array());
+        setColorArrays(darkenForWhiteText(color.array()));
       }
     } catch (e) {
       console.error(e);
