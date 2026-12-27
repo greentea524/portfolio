@@ -17,7 +17,7 @@ import shotTicTacToe from "./assets/images/games/tictactoe.webp";
 import shot2048 from "./assets/images/games/2048.webp";
 import shotWordle from "./assets/images/games/wordle.webp";
 import shotInvasion from "./assets/images/games/invasion.webp";
-import shotPacman from "./assets/images/games/pacman.webp";
+import shotLumibug from "./assets/images/games/lumibug.webp";
 import shotBoxing from "./assets/images/games/boxing.webp";
 import shotPlatformer from "./assets/images/games/platformer.webp";
 // Screenshots of Retro Pad GBC games
@@ -266,7 +266,7 @@ const bigProjects = {
       projectName: "Web Games Hub",
       fullWidth: true, // gallery is tall — give it its own grid row
       projectDesc:
-        "A retro desktop-themed arcade in my Vite app collecting ten browser games. Four are built as React components rendered in-app — Minesweeper, Dice 21, Sudoku, and TicTacToe — alongside six standalone JavaScript games including a canvas Pacman, an alien-invasion shooter, a Wordle clone, 2048, an RPG boxing sim, and a multiplayer 2D platformer.",
+        "A retro desktop-themed arcade in my Vite app collecting ten browser games. Four are built as React components rendered in-app — Minesweeper, Dice 21, Sudoku, and TicTacToe — alongside six standalone JavaScript games including Lumibug (a 3D firefly maze chase), an alien-invasion shooter, a Wordle clone, 2048, an RPG boxing sim, and a multiplayer 2D platformer.",
       techStack: [
         "React 18",
         "Vite",
@@ -312,9 +312,9 @@ const bigProjects = {
           url: "https://greentea524.github.io/vite-project/space/",
         },
         {
-          name: "Pacman",
-          image: shotPacman,
-          url: "https://greentea524.github.io/game/js-pacman/",
+          name: "Lumibug",
+          image: shotLumibug,
+          url: "https://greentea524.github.io/vite-project/lumibug/",
         },
         {
           name: "Boxing RPG",
