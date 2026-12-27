@@ -319,7 +319,7 @@ const bigProjects = {
         {
           name: "Boxing RPG",
           image: shotBoxing,
-          url: "https://greentea524.github.io/game/js-boxing/",
+          url: "https://greentea524.github.io/vite-project/boxing/",
         },
         {
           name: "Platformer",
