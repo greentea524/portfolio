@@ -266,35 +266,34 @@ const bigProjects = {
       projectName: "Web Games Hub",
       fullWidth: true, // gallery is tall — give it its own grid row
       projectDesc:
-        "A retro desktop-themed arcade in my Vite app collecting ten browser games. Four are built as React components rendered in-app — Minesweeper, Dice 21, Sudoku, and TicTacToe — alongside six standalone JavaScript games including Lumibug (a 3D firefly maze chase), an alien-invasion shooter, a Wordle clone, 2048, an RPG boxing sim, and a multiplayer 2D platformer.",
+        "An arcade in my Vite app that collects 13 browser games in one filterable grid, with light and dark modes. Four are React components that run in the app: Minesweeper, Dice 21, Sudoku and TicTacToe. The other nine are standalone, including Lumibug (a 3D firefly maze chase), an RPG boxing sim, an alien-invasion shooter, a multiplayer 2D platformer, 2048 and a Wordle clone. It also links to three games I published on itch.io.",
       techStack: [
-        "React 18",
+        "React 19",
         "Vite",
         "JavaScript",
         "HTML5 Canvas",
-        "React Bootstrap",
         "GitHub Pages",
       ],
       gallery: [
         {
           name: "Minesweeper",
           image: shotMinesweeper,
-          url: "https://greentea524.github.io/vite-project",
+          url: "https://greentea524.github.io/vite-project/#games/minesweeper",
         },
         {
           name: "Dice 21",
           image: shotDice21,
-          url: "https://greentea524.github.io/vite-project",
+          url: "https://greentea524.github.io/vite-project/#games/dice21",
         },
         {
           name: "Sudoku",
           image: shotSudoku,
-          url: "https://greentea524.github.io/vite-project",
+          url: "https://greentea524.github.io/vite-project/#games/sudoku",
         },
         {
           name: "TicTacToe",
           image: shotTicTacToe,
-          url: "https://greentea524.github.io/vite-project",
+          url: "https://greentea524.github.io/vite-project/#games/tictactoe",
         },
         {
           name: "2048",
